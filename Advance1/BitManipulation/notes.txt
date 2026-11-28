@@ -1,0 +1,229 @@
+1. BINARY NUMBER BASICS
+----------------------
+
+- Binary uses only two digits: 0 and 1.
+- Each bit position represents a power of 2.
+- LSB = Least Significant Bit (rightmost bit).
+- MSB = Most Significant Bit (leftmost bit).
+
+Example: Decimal = 5, Binary = 0101
+
+5 => 2^2 + 2^0 => 4 + 1
+
+2. BASIC BITWISE AND (&) PROPERTIES
+-----------------------------------
+
+TRUTH TABLE:
+
+A    B    A & B
+----------------
+0    0      0
+0    1      0
+1    0      0
+1    1      1
+
+PROPERTY 1: A & 0 = 0
+
+    10110
+  & 00000
+  --------
+    00000
+
+PROPERTY 2: A & A = A
+
+    10110
+  & 10110
+  --------
+    10110
+
+
+3. CHECK ODD OR EVEN USING AND
+------------------------------
+
+The LSB (rightmost bit) determines whether a number is Odd or Even.
+
+- LSB = 0 --> Even
+- LSB = 1 --> Odd
+
+
+CASE 1: LSB = 0 (EVEN)
+
+Example: A = 10
+
+Binary = 1010
+
+10 = 1*8 + 0*4 + 1*2 + 0*1
+   = 8 + 0 + 2 + 0
+   = 2*(4 + 1) + 0
+   = 2*5 + 0
+   = 10
+
+Therefore: A = 2*X + 0 => A is EVEN
+
+CASE 2: LSB = 1 (ODD)
+
+Example: A = 11
+
+Binary = 1011
+
+11 = 1*8 + 0*4 + 1*2 + 1*1
+   = 8 + 0 + 2 + 1
+   = 2(4 + 1) + 1
+   = 2*5 + 1
+   = 11
+
+Therefore: A = 2*X + 1 => A is ODD
+
+FINAL CONCLUSION:
+LSB = 0 --> A = 2*X     --> EVEN
+LSB = 1 --> A = 2*X + 1 --> ODD
+
+4. BASIC BITWISE OR (|) PROPERTIES
+----------------------------------
+
+TRUTH TABLE:
+
+A    B    A | B
+----------------
+0    0      0
+0    1      1
+1    0      1
+1    1      1
+
+PROPERTY 1: A | 0 = A
+
+    10110
+  | 00000
+  --------
+    10110
+
+PROPERTY 2: A | A = A
+
+    10110
+  | 10110
+  --------
+    10110
+
+
+5. BASIC BITWISE XOR (^) PROPERTIES
+-----------------------------------
+
+TRUTH TABLE:
+
+A    B    A ^ B
+----------------
+0    0      0
+0    1      1
+1    0      1
+1    1      0
+
+PROPERTY 1: A ^ 0 = A
+
+    10110
+  ^ 00000
+  --------
+    10110
+
+PROPERTY 2: A ^ A = 0
+
+    10110
+  ^ 10110
+  --------
+    00000
+
+6. COMMUTATIVE PROPERTY
+-----------------------
+
+The order of operands does not matter.
+
+AND: A & B = B & A
+
+OR: A | B = B | A
+
+XOR: A ^ B = B ^ A
+
+7. ASSOCIATIVE PROPERTY
+-----------------------
+
+The grouping of operands does not matter.
+
+AND: (A & B) & C = A & (B & C)
+
+OR: (A | B) | C = A | (B | C)
+
+XOR: (A ^ B) ^ C = A ^ (B ^ C)
+
+This is why we can rearrange and group duplicate elements while solving XOR problems.
+
+8. LEFT SHIFT OPERATOR (<<)
+---------------------------
+
+SYNTAX: A << i
+Meaning: Shift all bits of A to the left by i positions.
+
+FORMULA: A << i = A * 2^i
+This multiplication relationship applies when the result does not overflow the signed integer range.
+
+For positive numbers, left shift by one position multiplies the value by 2, provided no significant bits are lost.
+
+EXAMPLE: A = 5, Binary = 00000101
+
+LEFT SHIFT BY 1: 5 << 1 = 10
+
+Before: 00000101 (5)
+After : 00001010 (10)
+
+LEFT SHIFT BY 2: 5 << 2 = 20
+
+Before: 00000101 (5)
+After : 00010100 (20)
+
+10. RIGHT SHIFT OPERATOR (>>)
+-----------------------------
+
+SYNTAX: A >> i
+Meaning: Shift all bits of A to the right by i positions.
+
+FORMULA: A >> i = A / 2^i
+
+For non-negative numbers, right shift by one position divides the value by 2 and discards the remainder.
+
+EXAMPLE: A = 20, Binary = 00010100
+
+RIGHT SHIFT BY 1: 20 >> 1 = 10
+
+Before: 00010100 (20)
+After : 00001010 (10)
+
+RIGHT SHIFT BY 2: 20 >> 2 = 5
+
+Before: 00010100 (20)
+After : 00000101 (5)
+
+11. JAVA BITWISE OPERATORS SUMMARY
+----------------------------------
+
+&    --> Bitwise AND
+|    --> Bitwise OR
+^    --> Bitwise XOR
+~    --> Bitwise NOT
+<<   --> Left Shift
+>>   --> Signed Right Shift (Preserves the sign bit 0 or 1 in left)
+>>>  --> Unsigned Right Shift (Always fills empty positions with 0 in left)
+
+12. JAVA INTEGER BIT POSITIONS
+------------------------------
+
+JAVA INT:
+
+- int contains 32 bits.
+- Bit positions range from 0 to 31.
+- Position 0 = LSB.
+- Position 31 = MSB / Sign Bit.
+- Positions 0 to 30 represent positive powers of 2.
+- Position 31 is the sign bit.
+
+JAVA LONG:
+
+- long contains 64 bits.
+- Bit positions range from 0 to 63.
