@@ -1,0 +1,173 @@
+1. INTRODUCTION TO RECURSION
+----------------------------
+
+=> Recursion is a technique of solving a problem by solving smaller instances of the same problem (subproblem of the given problem).
+
+=> A recursive function calls itself with a smaller input until it reaches a condition where it can stop.
+
+2. EXAMPLE: SUM OF FIRST N NATURAL NUMBERS
+------------------------------------------
+
+Problem: Calculate the sum of numbers from 1 to N.
+
+Example: N = 5
+
+Sum = 1 + 2 + 3 + 4 + 5 = 15
+
+Recursive Relation: sum(N) = sum(N - 1) + N
+
+Why?
+To calculate the sum of N numbers:
+1. Calculate the sum of the first N-1 numbers.
+2. Add N to that result.
+
+Example:
+sum(5) = sum(4) + 5
+sum(4) = sum(3) + 4
+sum(3) = sum(2) + 3
+sum(2) = sum(1) + 2
+sum(1) = 1
+
+3. THREE STEPS TO WRITE RECURSIVE CODE
+--------------------------------------
+
+STEP 1: ASSUMPTION
+
+--> Decide what the function does for a given input.
+--> Example: int sum(int N)
+Assumption: This function returns the sum of numbers from 1 to N.
+
+STEP 2: MAIN LOGIC
+
+--> Break down the problem into smaller subproblems.
+--> For sum(N): sum(N) = sum(N - 1) + N
+The function solves the smaller problem sum(N - 1) and adds N to its result.
+
+STEP 3: BASE CASE
+
+--> Identify the input for which recursion must stop.
+--> For sum(N): if (N == 1) return 1;
+
+4. RECURSIVE CODE - SUM OF N NUMBERS
+----------------------------------------------
+
+int sum(int N) {
+    if (N == 1) {
+        return 1;
+    }
+
+    return sum(N - 1) + N;
+}
+
+5. RECURSION TRACING - SUM(4)
+------------------------------
+
+PHASE 1: GOING DOWN (FUNCTION CALLS)
+
+sum(4)
+  |
+  | calls sum(3)
+  v
+sum(3)
+  |
+  | calls sum(2)
+  v
+sum(2)
+  |
+  | calls sum(1)
+  v
+sum(1)
+  |
+  | N == 1
+  | return 1
+  v
+
+PHASE 2: RETURNING (CALCULATIONS)
+
+sum(1)
+  |
+  | returns 1
+  v
+sum(2)
+  |
+  | sum(1) + 2
+  | 1 + 2 = 3
+  | returns 3
+  v
+sum(3)
+  |
+  | sum(2) + 3
+  | 3 + 3 = 6
+  | returns 6
+  v
+sum(4)
+  |
+  | sum(3) + 4
+  | 6 + 4 = 10
+  | returns 10
+  v
+FINISH
+
+Final Answer = 10
+
+6. UNDERSTANDING THE CALL STACK
+--------------------------------
+
+When a function calls another function:
+
+1. The current function pauses.
+2. The new function starts executing.
+3. The caller waits for the called function to finish.
+4. When the called function returns, the caller resumes from the next statement after the function call.
+
+In recursion:
+
+- Every recursive call gets its own function call.
+- Each call has its own value of the parameters.
+- Each call waits for the smaller subproblem to finish.
+- Once the base case is reached, calls start returning.
+- Pending operations execute while returning.
+
+IMPORTANT:
+
+=> return exits only the current function call.
+=> It does NOT automatically terminate all recursive calls.
+=> The caller resumes after the called function returns.
+
+7. TWO PHASES OF RECURSION
+---------------------------
+
+PHASE 1: GOING DOWN
+
+Recursive calls keep happening.
+
+Example:
+
+solve(4)
+solve(3)
+solve(2)
+solve(1)
+solve(0)
+
+PHASE 2: COMING BACK UP
+
+Functions resume in reverse order.
+
+Example:
+
+solve(0) returns
+solve(1) resumes
+solve(2) resumes
+solve(3) resumes
+solve(4) resumes
+
+IMPORTANT:
+
+=> Code before the recursive call executes while going down.
+=> Code after the recursive call executes while returning.
+
+8. TIME AND SPACE COMPLEXITY
+-------------------------------
+
+T.C = Number of recursive calls * time taken per function call
+S.C = Maximum recursion depth (or) Max size of stack + space taken per function call
